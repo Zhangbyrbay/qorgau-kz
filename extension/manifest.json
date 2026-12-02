@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Qorgau KZ — проверка ссылок",
+  "version": "0.1.0",
+  "description": "Предупреждает о фишинговых сайтах и сайтах-двойниках банков и госсервисов Казахстана.",
+  "permissions": ["storage", "alarms", "contextMenus", "webNavigation", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Qorgau KZ",
+    "default_popup": "popup.html"
+  }
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qorgau KZ — проверка ссылок и сообщений на мошенничество</title>
+  <meta name="description" content="Проверьте подозрительную ссылку, сообщение, скриншот или QR-код, прежде чем переходить и вводить данные.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span>Qorgau <b>KZ</b></span>
+      </a>
+      <nav class="topnav" aria-label="Разделы">
+        <a href="#check">Проверить</a>
+        <a href="#signs">Признаки мошенничества</a>
+        <a href="#help">Если вы уже попались</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Проверьте, прежде чем переходить и платить</h1>
+        <p class="lead">Вставьте подозрительную ссылку или сообщение, загрузите скриншот переписки или QR-код.
+          Qorgau сверит их с базами мошеннических сайтов и объяснит, что не так.</p>
+      </div>
+    </section>
+
+    <section id="check" class="wrap checker" aria-label="Проверка">
+      <div class="card">
+        <div class="tabs" role="tablist" aria-label="Что проверяем">
+          <button role="tab" id="tab-link" aria-controls="panel-link" aria-selected="true">Ссылка</button>
+          <button role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" tabindex="-1">Сообщение</button>
+          <button role="tab" id="tab-image" aria-controls="panel-image" aria-selected="false" tabindex="-1">Скриншот</button>
+          <button role="tab" id="tab-qr" aria-controls="panel-qr" aria-selected="false" tabindex="-1">QR-код</button>
+        </div>
+
+        <div role="tabpanel" id="panel-link" aria-labelledby="tab-link" class="panel">
+          <form id="form-link" class="row">
+            <label for="link-input" class="sr-only">Ссылка, домен или IP-адрес</label>
+            <input id="link-input" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+                   placeholder="Ссылка, домен или IP — например, kaspi-bonus.top/login" maxlength="2000" required>
+            <button class="primary" type="submit">Проверить</button>
+          </form>
+          <p class="hint">Короткие ссылки (bit.ly, clck.ru) раскроем и покажем, куда они ведут на самом деле. Сам сайт мы не открываем.</p>
+        </div>
+
+        <div role="tabpanel" id="panel-text" aria-labelledby="tab-text" class="panel" hidden>
+          <form id="form-text">
+            <label for="text-input" class="sr-only">Текст сообщения</label>
+            <textarea id="text-input" rows="6" maxlength="2000" required
+                      placeholder="Вставьте текст SMS, сообщения из WhatsApp или Telegram"></textarea>
+            <div class="row between">
+              <span class="hint"><span id="text-count">0</span> / 2000 · номера карт, телефоны и коды скроем перед анализом</span>
+              <button class="primary" type="submit">Проверить</button>
+            </div>
+          </form>
+        </div>
+
+        <div role="tabpanel" id="panel-image" aria-labelledby="tab-image" class="panel" hidden>
+          <form id="form-image">
+            <label class="drop" id="image-drop">
+              <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only">
+              <img id="image-preview" alt="" hidden>
+              <span id="image-label">Выберите скриншот, перетащите его сюда или вставьте <kbd>Ctrl</kbd>+<kbd>V</kbd></span>
+            </label>
+            <div class="row between">
+              <span class="hint">PNG, JPEG или WEBP до 4 МБ. Закройте на скриншоте номер карты и свои данные.</span>
+              <button class="primary" type="submit" id="image-submit" disabled>Проверить</button>
+            </div>
+          </form>
+        </div>
+
+        <div role="tabpanel" id="panel-qr" aria-labelledby="tab-qr" class="panel" hidden>
+          <label class="drop" id="qr-drop">
+            <input id="qr-input" type="file" accept="image/*" class="sr-only">
+            <span>Загрузите фото или скриншот QR-кода — расшифруем его прямо в браузере и проверим ссылку</span>
+          </label>
+          <p class="hint">Мошенники клеят свои QR поверх настоящих — на парковках, в объявлениях, на «квитанциях».</p>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <div id="result" aria-live="polite"></div>
+      </div>
+      <p id="service-note" class="hint center" hidden></p>
+    </section>
+
+    <section id="signs" class="wrap info">
+      <h2>Как распознать мошенника</h2>
+      <div class="grid">
+        <article class="tile">
+          <h3>Торопят и пугают</h3>
+          <p>«Ваша карта заблокирована», «через 10 минут спишут деньги», «сын в полиции». Давление — чтобы вы не успели подумать.</p>
+        </article>
+        <article class="tile">
+          <h3>Просят код из SMS</h3>
+          <p>Банк, eGov и полиция никогда не спрашивают коды, CVV и пароли. Кто спрашивает — мошенник.</p>
+        </article>
+        <article class="tile">
+          <h3>«Безопасный счёт»</h3>
+          <p>Таких счетов не существует. Просьба перевести деньги «для защиты» — главный признак схемы.</p>
+        </article>
+        <article class="tile">
+          <h3>Странная ссылка</h3>
+          <p>kaspi-bonus.top, halykbank.kz.secure-login.ru, kasp1.kz — адрес похож на настоящий, но это чужой сайт.</p>
+        </article>
+        <article class="tile">
+          <h3>Установите приложение</h3>
+          <p>Файл .apk «квитанция», AnyDesk или RustDesk «для проверки» — так получают управление телефоном.</p>
+        </article>
+        <article class="tile">
+          <h3>Слишком выгодно</h3>
+          <p>Выигрыш, бонус, работа «от 50 000 в день», инвестиции с гарантией — бесплатный сыр.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="help" class="wrap info">
+      <h2>Если вы уже ввели данные или перевели деньги</h2>
+      <ol class="steps">
+        <li><b>Сразу позвоните в банк</b> по номеру с обратной стороны карты или в официальном приложении и заблокируйте карту.</li>
+        <li><b>Смените пароли</b> от банка, eGov и почты. Удалите установленные по просьбе приложения.</li>
+        <li><b>Сохраните доказательства</b>: скриншоты переписки, номера, ссылки, чеки переводов.</li>
+        <li><b>Обратитесь в полицию</b> с заявлением — чем быстрее, тем больше шансов остановить перевод.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Qorgau KZ — учебный проект. Проверка снижает риск, но не гарантирует безопасность: возможны ошибки в обе стороны.</p>
+      <p>Часть данных — <a href="https://developers.google.com/safe-browsing/v4/advisory" rel="noopener" target="_blank">Google Safe Browsing</a>
+        , <a href="https://urlhaus.abuse.ch/" rel="noopener" target="_blank">URLhaus (abuse.ch)</a>, <a href="https://www.virustotal.com/" rel="noopener" target="_blank">VirusTotal</a> и <a href="https://www.abuseipdb.com/" rel="noopener" target="_blank">AbuseIPDB</a>. Анализ текста — Google Gemini.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/jsQR.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

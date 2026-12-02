@@ -1,0 +1,80 @@
+:root {
+  --bg: #ffffff;
+  --text: #1f1f1f;
+  --muted: #5f6368;
+  --border: #dadce0;
+  --danger: #d93025;
+  --warn: #b06000;
+  --ok: #188038;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #202124;
+    --text: #e8eaed;
+    --muted: #9aa0a6;
+    --border: #3c4043;
+    --danger: #f28b82;
+    --warn: #fdd663;
+    --ok: #81c995;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+h1 { font-size: 16px; margin: 0 0 12px; }
+button, input { font: inherit; }
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+}
+
+button {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+button.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+.verdict {
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 8px 0;
+}
+.verdict.danger { border-left-color: var(--danger); }
+.verdict.warn { border-left-color: var(--warn); }
+.verdict.ok { border-left-color: var(--ok); }
+.verdict-title { font-weight: 600; }
+.verdict.danger .verdict-title { color: var(--danger); }
+.verdict.warn .verdict-title { color: var(--warn); }
+.verdict.ok .verdict-title { color: var(--ok); }
+.verdict-host { color: var(--muted); word-break: break-all; }
+.verdict ul { margin: 8px 0 0; padding-left: 18px; }
+.note, .muted { color: var(--muted); font-size: 12px; }
+
+/* popup */
+.popup { width: 320px; padding: 14px; }
+.popup form { display: flex; gap: 8px; margin-top: 12px; }
+.popup section + section { margin-top: 12px; }
+
+/* страница-предупреждение */
+.warning-page { max-width: 560px; margin: 64px auto; padding: 0 16px; }
+.warning-page h1 { font-size: 24px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
